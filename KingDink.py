@@ -49,6 +49,8 @@ while True:
     print("[2]Create Profile description")
     print("[3]My projects")
     print("[4]My profile")
+    print("[5]My badge")
+    print("[6]Active code to Badge")
     print("##########")
     
     try:
@@ -74,23 +76,20 @@ while True:
         continue
 
     elif action == "3":
-        print("[1]Create project")
-        project = int(input("Write your action : "))
-        if project == "1":
-            print("Write name project ")
-            name_project = input("")
-            time.sleep(1.2)
-            data['project'] = name_project
-            save_data()
-
-            print("Add description to your project.")
-
-            description_project = input("")
-
-            data['description_project'] = description_project
-            save_data()
-
-
+       print("Write name project")
+       project_name = input("")
+       data['project'] = project_name
+       print("Success")
+       time.sleep(2)
+       print("Write project description ")
+       project_description = input("")
+       data['desction_project'] = project_description
+       print("Sucess")
+       time.sleep(2)
+       clear_console
+       print("Project saved.")
+       time.sleep(5)
+       save_data()
 
     elif action == "4":
         class Profile:
@@ -118,3 +117,19 @@ while True:
         profile = Profile(f"{data['name']}", f"{data['portfolio']}", f"{data['description']}", f"{data['project']}", f"{data['desction_project']}")
 
         profile.show_info()
+    
+    elif action == "5":
+        print(f"Your badge {data['badge']}")
+        print("[1] How to get badge?")
+        try:
+         while True:
+          how_to_get_badge = int(input(""))
+          break
+        except:
+           print("Only nummer.")
+        
+        if how_to_get_badge == 1:
+           print("1. Active in proggram [Activer]")
+           print("2. Get Admin or developer role [Dev Team]")
+           print("3. Secret role [???]")
+           time.sleep(5)

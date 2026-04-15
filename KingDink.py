@@ -175,4 +175,25 @@ while True:
 
         time.sleep(2)
     
-    
+    elif action == "7":
+       clear_console()
+       print("Write your profession ")
+       profession = input("")
+       data['work'] = profession
+       save_data()
+
+       time.sleep(3)
+       
+       clear_console()
+       print("Write company name ")
+       company_register = input("")
+       data['company'] = company_register
+       save_data()
+
+       time.sleep(3)
+
+       clear_console()
+       print("In whitch country is your company? ")
+       country_company = input("")
+       data['country'] = country_company
+       save_data()

@@ -25,6 +25,8 @@ print(Fore.GREEN + "Success!" + Style.RESET_ALL)
 if data['name'] == "":
     print("Write your username.")
     register = input("")
+    print("Name cant be empty")
+
     data['name'] = register
     save_data()
 else:
@@ -54,6 +56,7 @@ while True:
     print("[5]My badge")
     print("[6]Active code to Badge")
     print(Fore.RED + "[7]I have job" + Style.RESET_ALL)
+    print(Fore.GREEN + "[8]Learning " + Style.RESET_ALL)
     print("##########")
     
     try:

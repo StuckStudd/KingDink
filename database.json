@@ -1,8 +1,19 @@
 {
-    "name": "Artem",
+    "name": " ",
     "pass": "123",
-    "portfolio": "I am a software developer. i know programing speak python",
+    "portfolio": "KIngDink",
     "description": "I am software developer.",
     "project": "KingDink",
-    "desction_project": "Found work"
+    "desction_project": "Found a work",
+    "badge": "Software Engineer",
+    "code_to_badge": [
+        "UPDGIT2026",
+        "???",
+        "Developer",
+        "sjK219sx"
+    ],
+    "secret_code": "38012",
+    "work": "SoftWare Engenier",
+    "company": "Google",
+    "country": "USA, Miami"
 }

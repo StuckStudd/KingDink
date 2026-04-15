@@ -86,7 +86,7 @@ while True:
        data['desction_project'] = project_description
        print("Sucess")
        time.sleep(2)
-       clear_console
+       clear_console()
        print("Project saved.")
        time.sleep(5)
        save_data()

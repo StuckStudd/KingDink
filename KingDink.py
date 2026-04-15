@@ -1,6 +1,8 @@
 import json
 import time
 import os
+from colorama import Fore, Style
+
 
 with open("database.json", "r")as f:
     data = json.load(f)
@@ -17,7 +19,7 @@ print("loading..")
 time.sleep(2)
 print("data loading..")
 time.sleep(2)
-print("Success.")
+print(Fore.GREEN + "Success!" + Style.RESET_ALL)
 
 
 if data['name'] == "":
@@ -26,7 +28,7 @@ if data['name'] == "":
     data['name'] = register
     save_data()
 else:
-    print("Success.")
+    print(Fore.GREEN + "Success!" + Style.RESET_ALL)
 
 if data['pass'] == "":
     print("Create password.")
@@ -51,6 +53,7 @@ while True:
     print("[4]My profile")
     print("[5]My badge")
     print("[6]Active code to Badge")
+    print(Fore.RED + "[7]I have job" + Style.RESET_ALL)
     print("##########")
     
     try:
@@ -58,7 +61,8 @@ while True:
       action = input("Write your choice : ")
       break
     except ValueError:
-        print("Write only nummer.")
+        print(Fore.RED + "Write only nummer." + Style.RESET_ALL)
+        time.sleep(3)
 
     if action == "1":
         portfolio = input("Write portfolio here : ")
@@ -94,12 +98,16 @@ while True:
     elif action == "4":
         class Profile:
     # 1. 'Магия' создания: сюда залетают данные, когда ты создаешь объект
-            def __init__(self, name, portfolio, discription, project, project_description):
+            def __init__(self, name, portfolio, discription, project, project_description, badge,work,company,country):
                 self.name = name  # Это атрибуты (свойства)
                 self.portfolio = portfolio
                 self.disctiprion = discription
                 self.project = project
+                self.badge = badge
                 self.project_description = project_description
+                self.work = work
+                self.company = company
+                self.country = country
 
     # 2. Метод (функция внутри класса), который выводит текст
             def show_info(self):
@@ -110,11 +118,17 @@ while True:
                 print(f"Discription : {self.disctiprion}")
                 print(f"Your Project : {self.project}")
                 print(f"Project Description : {self.project_description}")
+                print(f"Badge {self.badge}")
+                print(f"Work : {self.work}")
+                print(f"Company : {self.company}")
+                print(f"Country : {self.country}")
                 time.sleep(10.5)
                 
 
 
-        profile = Profile(f"{data['name']}", f"{data['portfolio']}", f"{data['description']}", f"{data['project']}", f"{data['desction_project']}")
+        profile = Profile(f"{data['name']}", f"{data['portfolio']}", f"{data['description']}", f"{data['project']}", f"{data['desction_project']}", f"{data['badge']}", f"{data['work']}", f"{data['company']}", f"{data['country']}")
+
+        
 
         profile.show_info()
     
@@ -132,4 +146,33 @@ while True:
            print("1. Active in proggram [Activer]")
            print("2. Get Admin or developer role [Dev Team]")
            print("3. Secret role [???]")
+           print("4. Found on Developers github")
            time.sleep(5)
+    
+    elif action == "6":
+        print("Activate your code here:")
+        active_code = input()
+
+        # сначала проверяем особый код
+        if active_code == "sjK219sx":
+            print("Write secret code:")
+            secret = input()
+
+            if secret == data['secret_code']:
+                data['badge'] = "sjK219sx"
+                print(f"Your badge: {data['badge']}")
+                save_data()
+            else:
+                print("Wrong secret code")
+                 
+        # потом обычные коды
+        elif active_code in data['code_to_badge']:
+            data['badge'] = active_code
+            print(f"Your badge: {data['badge']}")
+            save_data()
+        else:
+            print("Invalid code")
+
+        time.sleep(2)
+    
+    

@@ -15,5 +15,7 @@
     "secret_code": "38012",
     "work": "SoftWare Engenier",
     "company": "Google",
-    "country": "USA, Miami"
+    "country": "USA, Miami",
+    "xp": 0,
+    "lvl": 1
 }

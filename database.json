@@ -1,7 +1,7 @@
 {
     "name": " ",
     "pass": "123",
-    "portfolio": "KIngDink",
+    "portfolio": "123",
     "description": "I am software developer.",
     "project": "KingDink",
     "desction_project": "Found a work",
@@ -13,9 +13,9 @@
         "sjK219sx"
     ],
     "secret_code": "38012",
-    "work": "SoftWare Engenier",
+    "work": "Software",
     "company": "Google",
     "country": "USA, Miami",
-    "xp": 0,
+    "xp": 2,
     "lvl": 1
 }

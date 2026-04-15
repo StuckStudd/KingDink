@@ -70,12 +70,14 @@ while True:
     if action == "1":
         portfolio = input("Write portfolio here : ")
         data['portfolio'] = portfolio
+        data['xp'] += 1
         save_data()
         continue
 
     elif action == "2":
         description = input("Write your discription : ")
         data['description'] = description
+        data['xp'] += 1
         save_data()
         time.sleep(2)
         print(f"Your description : {data['description']}")
@@ -93,6 +95,7 @@ while True:
        data['desction_project'] = project_description
        print("Sucess")
        time.sleep(2)
+       data['xp'] += 1
        clear_console()
        print("Project saved.")
        time.sleep(5)
@@ -125,6 +128,7 @@ while True:
                 print(f"Work : {self.work}")
                 print(f"Company : {self.company}")
                 print(f"Country : {self.country}")
+                data['xp'] += 1
                 time.sleep(10.5)
                 
 
@@ -146,6 +150,7 @@ while True:
            print("Only nummer.")
         
         if how_to_get_badge == 1:
+           data['xp'] += 1
            print("1. Active in proggram [Activer]")
            print("2. Get Admin or developer role [Dev Team]")
            print("3. Secret role [???]")
@@ -153,6 +158,7 @@ while True:
            time.sleep(5)
     
     elif action == "6":
+        data['xp'] += 1
         print("Activate your code here:")
         active_code = input()
 
@@ -179,6 +185,7 @@ while True:
         time.sleep(2)
     
     elif action == "7":
+       data['xp'] += 1
        clear_console()
        print("Write your profession ")
        profession = input("")

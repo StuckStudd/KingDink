@@ -91,14 +91,17 @@ while True:
     action = input("Write your action: ")
 
     if action == "1":
+        clear_console()
         data['project'] = input("Write your project: ")
         save_data()
 
     elif action == "2":
+        clear_console()
         data['profession'] = input("Write your profession: ")
         save_data()
 
     elif action == "3":
+        clear_console()
         profile = Profile(data.get('project'), data.get('profession'))
         profile.show_info()
         input("\nPress Enter to continue...")

@@ -72,3 +72,39 @@ while True:
 
 while True:
     print("King Drink!")
+    print("#############")
+    print("[1] Project")
+    print(Fore.RED + "[2]I have a job" + Style.RESET_ALL)    
+    print("[3]Profile")
+    print("#######")
+
+    action = input("Write your action : ")
+
+    if action == "1":
+        print("Write name your project  : ")
+        project = input("")
+        data['project'] = project
+        save_data()
+
+    elif action == '2':
+        print("Write a your profession : ")
+        proffesion = input("")
+        data['profession'] = proffesion
+        save_data()
+
+    elif action == "3":
+        class Profile:
+            def __init__(self, project, profession):
+                self.project = project
+                self.profession = profession
+
+            def show_info(self):
+                print(f"Your project: {self.project}")
+                print(f"Your profession: {self.profession}")
+
+        # Safely get values (avoids KeyError)
+        project = data.get('project', 'Not set')
+        profession = data.get('profession', 'Not set')
+
+        profile1 = Profile(project, profession)
+        profile1.show_info()

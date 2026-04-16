@@ -1,17 +1,37 @@
 import json
 import time
 import os
-from colorama import Fore, Style, init
+from colorama import Fore, Style
 
-with open("database.json", "r")as f:
-    data = json.load(f)
+# Load data safely
+try:
+    with open("database.json", "r") as f:
+        data = json.load(f)
+except:
+    data = {}
+
+# Ensure keys exist
+data.setdefault('name', "")
+data.setdefault('pass', "")
+data.setdefault('country', "")
+data.setdefault('project', "")
+data.setdefault('profession', "")
 
 def clear_console():
     os.system('cls' if os.name == 'nt' else 'clear')
 
 def save_data():
-    with open("database.json", "w")as f:
-        json.dump(data,f, indent=4)
+    with open("database.json", "w") as f:
+        json.dump(data, f, indent=4)
+
+class Profile:
+    def __init__(self, project, profession):
+        self.project = project
+        self.profession = profession
+
+    def show_info(self):
+        print(f"Your project: {self.project or 'Not set'}")
+        print(f"Your profession: {self.profession or 'Not set'}")
 
 print("Loading..")
 time.sleep(1)
@@ -19,92 +39,66 @@ print("data loading..")
 time.sleep(1)
 print(Fore.GREEN + "Success!" + Style.RESET_ALL)
 
+# --- AUTH ---
 while True:
-# Авторизация
     clear_console()
-    if data['name'] == "":
+
+    if not data['name']:
         print("You dont have account. Login please")
-        register = input("Write your login : ")
-        time.sleep(2)
-        data['name'] = register  # Сначала сохраняем
-        print(Fore.LIGHTGREEN_EX + f"Success. Your login : {data['name']}" + Style.RESET_ALL) # Потом печатаем
+        data['name'] = input("Write your login: ")
         save_data()
 
-    clear_console()
-    if data['pass'] == "":
+    if not data['pass']:
         print("Come up with a password")
-        password = input("Write here : ")
-        time.sleep(2)
-        print(Fore.LIGHTGREEN_EX + "Success" + Style.RESET_ALL)
-        data['pass'] = password
+        data['pass'] = input("Write here: ")
         save_data()
 
-    if data['country'] == "":
-        clear_console()
+    if not data['country']:
         print("Which country are you in?")
-        country = input("Write here : ")
-        data['country'] = country
+        data['country'] = input("Write here: ")
         save_data()
 
     clear_console()
     print("Is the information correct?")
     print("###")
-    print(f"Name : {data['name']}")
-    print(f"Password : {data['pass']}")
-    print(f"Country : {data['country']}")
+    print(f"Name: {data['name']}")
+    print(f"Password: {data['pass']}")
+    print(f"Country: {data['country']}")
     print("###")
-    time.sleep(3)
 
-    confirm = input("yes or no : ").strip().lower()
+    confirm = input("yes or no: ").strip().lower()
 
     if confirm == "yes":
-        clear_console()
         print(f"Welcome {data['name']} to King Drink!")
-        time.sleep(2.3)
-        clear_console()
+        time.sleep(2)
         break
-    elif confirm == "no":
+    else:
         data['name'] = ""
         data['pass'] = ""
-        data['country'] = "" 
+        data['country'] = ""
         save_data()
-        continue
 
+# --- MENU ---
 while True:
+    clear_console()
     print("King Drink!")
     print("#############")
     print("[1] Project")
-    print(Fore.RED + "[2]I have a job" + Style.RESET_ALL)    
-    print("[3]Profile")
+    print(Fore.RED + "[2] I have a job" + Style.RESET_ALL)
+    print("[3] Profile")
     print("#######")
 
-    action = input("Write your action : ")
+    action = input("Write your action: ")
 
     if action == "1":
-        print("Write name your project  : ")
-        project = input("")
-        data['project'] = project
+        data['project'] = input("Write your project: ")
         save_data()
 
-    elif action == '2':
-        print("Write a your profession : ")
-        proffesion = input("")
-        data['profession'] = proffesion
+    elif action == "2":
+        data['profession'] = input("Write your profession: ")
         save_data()
 
     elif action == "3":
-        class Profile:
-            def __init__(self, project, profession):
-                self.project = project
-                self.profession = profession
-
-            def show_info(self):
-                print(f"Your project: {self.project}")
-                print(f"Your profession: {self.profession}")
-
-        # Safely get values (avoids KeyError)
-        project = data.get('project', 'Not set')
-        profession = data.get('profession', 'Not set')
-
-        profile1 = Profile(project, profession)
-        profile1.show_info()
+        profile = Profile(data.get('project'), data.get('profession'))
+        profile.show_info()
+        input("\nPress Enter to continue...")

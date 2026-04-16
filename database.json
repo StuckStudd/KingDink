@@ -1,21 +1,22 @@
 {
-    "name": " ",
-    "pass": "123",
-    "portfolio": "123",
-    "description": "I am software developer.",
-    "project": "KingDink",
-    "desction_project": "Found a work",
-    "badge": "Software Engineer",
+    "name": "",
+    "pass": "",
+    "portfolio": "",
+    "description": "",
+    "project": "",
+    "desction_project": "",
+    "badge": "",
+    "profession": "",
     "code_to_badge": [
         "UPDGIT2026",
         "???",
         "Developer",
         "sjK219sx"
     ],
-    "secret_code": "38012",
-    "work": "Software",
-    "company": "Google",
-    "country": "USA, Miami",
+    "secret_code": "",
+    "work": "",
+    "company": "",
+    "country": "",
     "xp": 2,
     "lvl": 1
 }
